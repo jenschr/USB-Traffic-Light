@@ -10,7 +10,8 @@ A tiny USB-C light (CH552P microcontroller, red, yellow and green LED) that show
 | green, solid | every open session is idle |
 | off | no session is open |
 
-Works on **macOS, Linux and Windows**. Needs Python 3.8 or newer (standard library only, nothing to `pip install`).
+Works with **Claude Code** (terminal, the Code tab of the Claude desktop app, VS Code and JetBrains extensions) on
+**macOS, Linux and Windows**. Ordinary chats in the Claude app or on claude.ai have no hooks and don't change the light. Needs Python 3.8 or newer (standard library only, nothing to `pip install`).
 
 ## Install
 

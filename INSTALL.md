@@ -20,6 +20,11 @@ This page: https://github.com/jenschr/USB-Traffic-Light/blob/main/INSTALL.md
    (`~/.config/systemd/user/trafficlight-watcher.service`), a startup file on Windows
    (`…\Start Menu\Programs\Startup\TrafficLight watcher.cmd`, runs `pythonw`).
 
+**Works with Claude Code** (the `claude` command in a terminal, the Code tab of the Claude desktop app, and the
+VS Code and JetBrains extensions): they all read the same user settings, so they all drive the light. Ordinary
+chats in the Claude app or on claude.ai have no hooks and don't change the light. Installing needs a Claude that
+can run commands on the computer: Claude Code, or the user following these steps in a terminal.
+
 Nothing is sent over the network; everything runs locally. The script itself does all the editing: don't edit
 the settings file or create the service by hand.
 
@@ -40,11 +45,22 @@ the settings file or create the service by hand.
 If none is found, ask the user to install Python (macOS: `brew install python` or python.org; Linux: the
 distribution's `python3` package; Windows: python.org or `winget install Python.Python.3.12`) and stop.
 
-**2. Download `trafficlight.py`** to a temporary folder. Raw file:
-`https://raw.githubusercontent.com/jenschr/USB-Traffic-Light/main/trafficlight.py`
-(repository: https://github.com/jenschr/USB-Traffic-Light).
-* macOS / Linux: `curl -fsSL "<raw URL>" -o "$TMPDIR/trafficlight.py"` (use `/tmp` if `$TMPDIR` is empty)
-* Windows (PowerShell): `Invoke-WebRequest "<raw URL>" -OutFile "$env:TEMP\trafficlight.py"`
+**2. Download `trafficlight.py`** to a temporary folder **with a shell command** (curl or PowerShell), not with a
+web-page fetch tool: those go through shared servers that GitHub rate-limits, and they return a summary instead of
+the exact file. Use the first address that works:
+1. `https://raw.githubusercontent.com/jenschr/USB-Traffic-Light/main/trafficlight.py`
+2. `https://cdn.jsdelivr.net/gh/jenschr/USB-Traffic-Light@main/trafficlight.py` (a CDN copy of the same file)
+3. `https://github.com/jenschr/USB-Traffic-Light/raw/main/trafficlight.py`
+4. or clone the repository: `git clone --depth 1 https://github.com/jenschr/USB-Traffic-Light.git` and use
+   `trafficlight.py` in it.
+
+Commands:
+* macOS / Linux: `curl -fsSL "<address>" -o "${TMPDIR:-/tmp}/trafficlight.py"`
+* Windows (PowerShell): `Invoke-WebRequest "<address>" -OutFile "$env:TEMP\trafficlight.py"`, or
+  `curl.exe -fsSL "<address>" -o "%TEMP%\trafficlight.py"` from cmd
+
+If Claude's sandbox blocks the download, ask the user to allow it or to run the command themselves. If every
+address fails with HTTP 429 (rate limited), wait a few minutes and try again.
 
 **3. Check it:** read the file, then run `PYTHON <file> version`. Expected: `TrafficLight 1.0.0` (or newer).
 
